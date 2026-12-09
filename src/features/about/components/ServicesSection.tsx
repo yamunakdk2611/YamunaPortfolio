@@ -9,7 +9,7 @@ const SERVICES = [
     tags: ['React', 'Next.js', 'Tailwind CSS'],
     description:
       'I build modern, responsive, and interactive web interfaces using React, Next.js, Tailwind CSS, and reusable components. I focus on clean UI, responsive layouts, accessibility, and maintainable frontend architecture.',
-    image: '/service-illustration.svg',
+    image: '/service.png',
     imageAlt:
       'A modern responsive website interface displayed across desktop and mobile screens.',
   },
@@ -18,7 +18,7 @@ const SERVICES = [
     tags: ['Node.js', 'Laravel', 'REST API'],
     description:
       'I develop reliable backend systems with Node.js and Laravel, building REST APIs, authentication, validation, business logic, and database integrations for scalable web applications.',
-    image: '/service-illustration.svg',
+    image: '/servicess.png',
     imageAlt:
       'A backend development illustration showing an API connected to application services and data.',
   },
@@ -36,7 +36,7 @@ const SERVICES = [
     tags: ['Authentication', 'Role-based Access'],
     description:
       'I implement secure authentication and authorization flows including login, protected routes, session management, role-based access, and authenticated API communication.',
-    image: '/service-illustration.svg',
+    image: '/serviceee.jpeg',
     imageAlt:
       'A secure authentication interface representing login, authorization, and protected application access.',
   },

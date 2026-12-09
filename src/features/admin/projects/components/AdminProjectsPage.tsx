@@ -206,7 +206,10 @@ function ProjectFormDialog({
     });
   };
 
-  const handleImageUpload = async (index: number, event: ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (
+    index: number,
+    event: ChangeEvent<HTMLInputElement>,
+  ) => {
     const input = event.currentTarget;
     const file = input.files?.[0];
 
@@ -390,7 +393,9 @@ function ProjectFormDialog({
 
             {form.images.map((image, index) => (
               <div className="space-y-3 rounded-lg border p-4" key={index}>
-                <label htmlFor={`project-image-${index + 1}`} className="text-sm font-medium">
+                <label
+                  htmlFor={`project-image-${index + 1}`}
+                  className="text-sm font-medium">
                   {IMAGE_LABELS[index]}
                 </label>
 
@@ -409,7 +414,9 @@ function ProjectFormDialog({
                   JPG, PNG or WEBP. Maximum size 8 MB.
                 </p>
 
-                {uploading[index] && <Badge variant="secondary">Uploading image...</Badge>}
+                {uploading[index] && (
+                  <Badge variant="secondary">Uploading image...</Badge>
+                )}
 
                 {image ? (
                   <div className="space-y-2">
@@ -823,8 +830,12 @@ export default function AdminProjectsPage() {
               <Card className="relative border-border/80 bg-card shadow-sm">
                 <CardContent className="flex items-center justify-between p-5">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Total projects</p>
-                    <h2 className="mt-2 text-3xl font-semibold tracking-tight">{projects.length}</h2>
+                    <p className="text-sm font-medium text-muted-foreground">
+                      Total projects
+                    </p>
+                    <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+                      {projects.length}
+                    </h2>
                   </div>
                   <div className="grid size-11 place-items-center rounded-xl border border-primary/15 bg-primary/10">
                     <FolderKanban className="size-6 text-primary" />
@@ -836,7 +847,9 @@ export default function AdminProjectsPage() {
                 <CardContent className="flex items-center justify-between p-5">
                   <div>
                     <p className="text-sm font-medium text-muted-foreground">Published</p>
-                    <h2 className="mt-2 text-3xl font-semibold tracking-tight">{publishedCount}</h2>
+                    <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+                      {publishedCount}
+                    </h2>
                   </div>
                   <Badge className="h-fit gap-1.5 rounded-full px-3">
                     <Eye className="size-3.5" />
@@ -848,8 +861,12 @@ export default function AdminProjectsPage() {
               <Card className="relative border-border/80 bg-card shadow-sm sm:col-span-2 xl:col-span-1">
                 <CardContent className="flex items-center justify-between p-5">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Draft projects</p>
-                    <h2 className="mt-2 text-3xl font-semibold tracking-tight">{draftCount}</h2>
+                    <p className="text-sm font-medium text-muted-foreground">
+                      Draft projects
+                    </p>
+                    <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+                      {draftCount}
+                    </h2>
                   </div>
                   <Badge variant="secondary" className="h-fit gap-1.5 rounded-full px-3">
                     <EyeOff className="size-3.5" />
@@ -891,7 +908,9 @@ export default function AdminProjectsPage() {
                     />
                   </div>
 
-                  <Select value={status} onValueChange={(value) => setStatus(value ?? 'all')}>
+                  <Select
+                    value={status}
+                    onValueChange={(value) => setStatus(value ?? 'all')}>
                     <SelectTrigger className="w-full sm:w-44">
                       <SelectValue placeholder="Filter status" />
                     </SelectTrigger>
@@ -937,7 +956,9 @@ export default function AdminProjectsPage() {
                               </Badge>
                             </div>
                             <p className="mt-1 text-xs text-muted-foreground">
-                              {project.createdAt ? formatPortfolioDate(project.createdAt) : 'Date unavailable'}
+                              {project.createdAt
+                                ? formatPortfolioDate(project.createdAt)
+                                : 'Date unavailable'}
                             </p>
                           </div>
                         </div>
@@ -952,7 +973,10 @@ export default function AdminProjectsPage() {
                           </span>
                           <div className="flex items-center gap-1">
                             <Link
-                              className={buttonVariants({ variant: 'ghost', size: 'icon' })}
+                              className={buttonVariants({
+                                variant: 'ghost',
+                                size: 'icon',
+                              })}
                               title="Edit project"
                               aria-label={`Edit ${project.title}`}
                               aria-disabled={Boolean(busyId)}
@@ -963,7 +987,11 @@ export default function AdminProjectsPage() {
                               size="icon"
                               variant="ghost"
                               title={project.published ? 'Unpublish' : 'Publish'}
-                              aria-label={project.published ? `Unpublish ${project.title}` : `Publish ${project.title}`}
+                              aria-label={
+                                project.published
+                                  ? `Unpublish ${project.title}`
+                                  : `Publish ${project.title}`
+                              }
                               disabled={Boolean(busyId)}
                               onClick={() => void handleTogglePublish(project)}>
                               {busyId === project.id ? (
@@ -992,7 +1020,8 @@ export default function AdminProjectsPage() {
                 )}
 
                 {/* DESKTOP PROJECT TABLE */}
-                <div className={`overflow-x-auto rounded-xl border border-border ${visibleProjects.length > 0 ? 'hidden lg:block' : ''}`}>
+                <div
+                  className={`overflow-x-auto rounded-xl border border-border ${visibleProjects.length > 0 ? 'hidden lg:block' : ''}`}>
                   <Table>
                     <TableHeader>
                       <TableRow>
@@ -1087,8 +1116,16 @@ export default function AdminProjectsPage() {
                             {/* ACTIONS */}
                             <TableCell>
                               <div className="flex justify-end gap-1">
-                                <Link className={buttonVariants({ variant: 'ghost', size: 'icon' })} title="Edit project" aria-label={`Edit ${project.title}`} aria-disabled={Boolean(busyId)} href={`/admin/projects/${project.id}`}>
-                                    <Pencil className="size-4" />
+                                <Link
+                                  className={buttonVariants({
+                                    variant: 'ghost',
+                                    size: 'icon',
+                                  })}
+                                  title="Edit project"
+                                  aria-label={`Edit ${project.title}`}
+                                  aria-disabled={Boolean(busyId)}
+                                  href={`/admin/projects/${project.id}`}>
+                                  <Pencil className="size-4" />
                                 </Link>
 
                                 <Button
@@ -1309,18 +1346,26 @@ export function AdminProjectDetails({ id }: { id: string }) {
 
             <div className="flex flex-wrap gap-2">
               {project.code && (
-                  <a className={buttonVariants({ variant: 'outline' })} href={project.code} target="_blank" rel="noreferrer">
-                    <Code2 className="mr-2 size-4" />
-                    GitHub
-                    <ExternalLink className="ml-2 size-3" />
-                  </a>
+                <a
+                  className={buttonVariants({ variant: 'outline' })}
+                  href={project.code}
+                  target="_blank"
+                  rel="noreferrer">
+                  <Code2 className="mr-2 size-4" />
+                  GitHub
+                  <ExternalLink className="ml-2 size-3" />
+                </a>
               )}
 
               {project.demo && (
-                  <a className={buttonVariants({ variant: 'outline' })} href={project.demo} target="_blank" rel="noreferrer">
-                    Live project
-                    <ExternalLink className="ml-2 size-3" />
-                  </a>
+                <a
+                  className={buttonVariants({ variant: 'outline' })}
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer">
+                  Live project
+                  <ExternalLink className="ml-2 size-3" />
+                </a>
               )}
             </div>
 

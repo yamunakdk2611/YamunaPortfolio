@@ -5,7 +5,7 @@ import type { Project } from '../types';
 import ProjectGallery from './ProjectGallery';
 
 export default function ProjectDetailsPage({ project }: { project: Project }) {
-  const images = project.images ?? [project.image ?? '', '', '', ''];
+  const images = project.images ?? [];
 
   return (
     <section className="min-h-[60vh] pt-[clamp(3.5rem,7vw,6rem)]">
@@ -15,17 +15,8 @@ export default function ProjectDetailsPage({ project }: { project: Project }) {
         ← Back to projects
       </Link>
 
-      <article className="overflow-hidden rounded-[28px] border border-[color:var(--line)] bg-[color:var(--card)] p-[clamp(1.4rem,3vw,2.2rem)]">
-        {images[0] ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            className="block max-h-[min(75vh,650px)] w-full rounded-[20px] object-cover"
-            src={images[0]}
-            alt={`${project.title} main project image`}
-          />
-        ) : null}
-
-        <div className="pt-[clamp(18px,4vw,42px)] pb-1">
+      <article className="overflow-hidden rounded-[28px] border border-[color:var(--line)] bg-[color:var(--card)] p-[clamp(1.2rem,3vw,2.2rem)]">
+        <div className="pb-1">
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[color:var(--line-strong)] bg-[color-mix(in_srgb,var(--card)_60%,transparent)] px-4 py-[7px] font-[family-name:var(--display)] text-sm font-medium">
             Project
           </span>
@@ -54,7 +45,7 @@ export default function ProjectDetailsPage({ project }: { project: Project }) {
 
           <div className="mt-8">
             <ProjectGallery
-              images={[images[1], images[2], images[3]]}
+              images={[images[0], images[1], images[2]]}
               title={project.title}
             />
           </div>
