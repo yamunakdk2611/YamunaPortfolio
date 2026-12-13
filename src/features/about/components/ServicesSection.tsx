@@ -5,23 +5,15 @@ import { section } from '@/features/site/config';
 
 const SERVICES = [
   {
-    title: 'Frontend development',
+    title: 'Frontend Engineering',
     tags: ['React', 'Next.js', 'Tailwind CSS'],
     description:
-      'I build modern, responsive, and interactive web interfaces using React, Next.js, Tailwind CSS, and reusable components. I focus on clean UI, responsive layouts, accessibility, and maintainable frontend architecture.',
-    image: '/service.png',
+      'I transform designs and requirements into responsive, production-ready interfaces, using modern technologies and reusable components to create consistent, clean, and maintainable experiences across devices.',
+    image: '/03-ui-ux-design.svg',
     imageAlt:
-      'A modern responsive website interface displayed across desktop and mobile screens.',
+      'A database illustration showing structured application data connected to a web application.',
   },
-  {
-    title: 'Backend development',
-    tags: ['Node.js', 'Laravel', 'REST API'],
-    description:
-      'I develop reliable backend systems with Node.js and Laravel, building REST APIs, authentication, validation, business logic, and database integrations for scalable web applications.',
-    image: '/servicess.png',
-    imageAlt:
-      'A backend development illustration showing an API connected to application services and data.',
-  },
+
   // {
   //   title: 'API development & integration',
   //   tags: ['REST API', 'API Integration'],
@@ -32,22 +24,32 @@ const SERVICES = [
   //     'An API integration illustration showing communication between a web application and backend services.',
   // },
   {
-    title: 'Authentication & authorization',
-    tags: ['Authentication', 'Role-based Access'],
+    title: 'System Integration ',
+    tags: ['APIs', 'Integration', 'Cloud'],
     description:
-      'I implement secure authentication and authorization flows including login, protected routes, session management, role-based access, and authenticated API communication.',
-    image: '/serviceee.jpeg',
+      'I connect APIs, databases, third-party services, and existing systems, then configure and deploy applications for reliable, production-ready performance.',
+    image: '/04-backend-api-database.svg',
     imageAlt:
       'A secure authentication interface representing login, authorization, and protected application access.',
   },
   {
-    title: 'Database integration',
-    tags: ['MySQL', 'MongoDB', 'Data Management'],
+    title: 'Digital Product Develop',
+    tags: ['Product Development', 'UI/UX', 'Scalability'],
     description:
-      'I design and integrate application databases with backend services, working with data models, relationships, queries, and structured data management for reliable applications.',
-    image: '/service-illustration.svg',
+      'I turn ideas and requirements into functional digital products that solve real problems, focusing on usability, performance, scalability, and maintainability.',
+    image: '/02-digital-product-development.svg',
     imageAlt:
-      'A database illustration showing structured application data connected to a web application.',
+      'A backend development illustration showing an API connected to application services and data.',
+  },
+
+  {
+    title: 'Full Stack development',
+    tags: ['MERN', 'APIs', 'Databases'],
+    description:
+      'I build responsive, production-ready interfaces, connect APIs with backend services, and ensure features work smoothly with clean, maintainable code.',
+    image: '/01-full-stack-development.svg',
+    imageAlt:
+      'A modern responsive website interface displayed across desktop and mobile screens.',
   },
 ];
 

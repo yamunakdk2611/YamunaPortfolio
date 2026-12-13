@@ -16,7 +16,7 @@ export default function ServiceCard({
   imageAlt,
 }: ServiceCardProps) {
   return (
-    <article className="relative h-[650px] w-full max-w-[490px] overflow-hidden rounded-[20px] border border-black/10 bg-white text-[#1b1622]  dark:border-white/10 dark:bg-[#16171b] dark:text-white">
+    <article className="relative h-[700px] w-full max-w-[490px] overflow-hidden rounded-[20px] border border-black/10 bg-white text-[#1b1622]  dark:border-white/10 dark:bg-[#16171b] dark:text-white">
       <div className="relative z-10 flex flex-col items-start gap-7 p-7">
         <h3 className="max-w-[40ch] font-[family-name:var(--display)] text-[37px] leading-[1.1] font-semibold tracking-tight text-current">
           {title}
@@ -34,7 +34,7 @@ export default function ServiceCard({
           {description}
         </p>
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-[320px]">
+      <div className="absolute inset-x-0 bottom-0 h-[440px]">
         <Image
           src={image}
           alt={imageAlt}
