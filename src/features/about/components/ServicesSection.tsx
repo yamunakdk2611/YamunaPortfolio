@@ -76,7 +76,9 @@ export default function ServicesSection() {
   const sec = section('services');
 
   return (
-    <section className="pt-[clamp(3.5rem,7vw,6rem)]" id={sec.id}>
+    <section
+      className="pt-[clamp(3.5rem,7vw,6rem)] max-[639px]:[&_h2]:text-[1.75rem] max-[639px]:[&_h2]:leading-[1.2] max-[639px]:[&_h2]:mt-3"
+      id={sec.id}>
       <SectionHead sec={sec} />
       <Reveal className="mx-auto grid w-full grid-cols-1 justify-items-center gap-x-0 gap-y-10 px-2 sm:px-4 md:grid-cols-2 md:gap-x-1 md:gap-y-12 lg:gap-x-4">
         {SERVICES.map((service) => (

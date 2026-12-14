@@ -41,7 +41,7 @@ export default async function ProjectsSection() {
   const projects = await listProjects({ publishedOnly: true });
 
   return (
-    <section className="pt-[clamp(3.5rem,7vw,6rem)]" id={sec.id}>
+    <section className="pt-[clamp(3.5rem,7vw,6rem)] max-[639px]:pt-8" id={sec.id}>
       <SectionHead sec={sec} />
 
       {projects.length > 0 ? (

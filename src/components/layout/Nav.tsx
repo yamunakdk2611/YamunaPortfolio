@@ -110,7 +110,8 @@ export default function Nav({ sections }: { sections: SectionConfig[] }) {
         {hasContact ? (
           <Link
             className="hidden flex-none items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[color:var(--g1)] to-[color:var(--g2)] px-[22px] py-3 font-[family-name:var(--display)] text-sm font-semibold text-[color:var(--on-grad)] no-underline transition-transform hover:-translate-y-px min-[861px]:inline-flex"
-            href="/contact">
+            href="/contact"
+            scroll={false}>
             Let&apos;s Talk <ChatIcon className="size-4" />
           </Link>
         ) : null}

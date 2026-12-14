@@ -66,6 +66,7 @@ export default function HeroSection({ cvUrl, profile }: HeroSectionProps) {
       className="
         relative flex min-h-[calc(100svh-4rem)] items-start
         px-4 pt-3 pb-10
+        max-[639px]:min-h-0 max-[639px]:pb-5
         sm:items-center sm:px-7 sm:py-10
         md:px-10 md:py-12
         lg:px-14 lg:py-14
@@ -197,7 +198,7 @@ export default function HeroSection({ cvUrl, profile }: HeroSectionProps) {
           className="
             mt-7 break-words
             font-[family-name:var(--display)]
-            text-[clamp(2.5rem,6.5vw,5rem)]
+            text-[clamp(2rem,6.5vw,5rem)]
             leading-[1.05]
             font-bold tracking-tight
             sm:mt-6
@@ -219,7 +220,7 @@ export default function HeroSection({ cvUrl, profile }: HeroSectionProps) {
             mt-5 h-px w-full max-w-2xl
             bg-gradient-to-r from-[var(--g1)] via-[var(--g2)] to-transparent
             opacity-70
-            sm:mt-5
+            sm:mt-4
           "
         />
 

@@ -153,7 +153,7 @@ export default function ProjectCard({
       as="article"
       ref={ref}
       data-cursor-hover
-      className={`group relative isolate aspect-[1.15] w-full overflow-hidden rounded-[20px] border border-transparent bg-[var(--c1)] text-[#2a1b33] transition-transform duration-300 hover:-translate-y-1 after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:rounded-[inherit] after:bg-[linear-gradient(to_top,var(--c1)_36%,color-mix(in_srgb,var(--c1)_72%,transparent)_58%,transparent_84%)] after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-100 focus-within:after:opacity-100 max-[639px]:aspect-[1.02] sm:aspect-[1.1] lg:aspect-[1.28] ${
+      className={`group relative isolate aspect-[1.15] w-full overflow-hidden rounded-[20px] border border-transparent bg-[var(--c1)] text-[#2a1b33] transition-transform duration-300 hover:-translate-y-1 after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:rounded-[inherit] after:bg-[linear-gradient(to_top,var(--c1)_36%,color-mix(in_srgb,var(--c1)_72%,transparent)_58%,transparent_84%)] after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-100 focus-within:after:opacity-100 max-[639px]:aspect-[1.15] sm:aspect-[1.1] lg:aspect-[1.28] ${
         hasImage
           ? 'text-white after:bg-[linear-gradient(to_top,rgba(0,0,0,0.88)_32%,rgba(0,0,0,0.4)_62%,transparent_86%)]'
           : ''
@@ -175,33 +175,29 @@ export default function ProjectCard({
       </div>
 
       <span
-        className="absolute top-4 right-4 z-[3] font-[family-name:var(--display)] text-[0.7rem] font-semibold opacity-50 sm:top-4 sm:right-4 sm:text-[0.74rem]"
+        className="absolute top-4 right-4 z-[3] font-[family-name:var(--display)] text-[0.8rem] font-semibold opacity-50 sm:top-4 sm:right-4 sm:text-[0.74rem]"
         aria-hidden="true">
         {String(index + 1).padStart(2, '0')}
       </span>
 
       <div className="pointer-events-none absolute top-4 right-12 left-4 z-[3] sm:top-4 sm:right-14 sm:left-4">
-        <h3 className="m-0 font-[family-name:var(--display)] text-[0.98rem] leading-[1.2] font-bold tracking-[-0.01em] sm:text-[1.03rem] lg:text-[1.08rem]">
+        <h3 className="m-0 font-[family-name:var(--display)] text-[1.5rem] leading-[1.25] font-bold tracking-[-0.01em] sm:text-[1.38rem] lg:text-[1.45rem]">
           {project.title}
         </h3>
-
-        <span className="mt-1 block text-[0.72rem] opacity-70 sm:text-[0.76rem]">
-          Project
-        </span>
       </div>
 
       <div className="pointer-events-none absolute right-4 bottom-4 left-4 z-[3] sm:right-4 sm:bottom-4 sm:left-4 [&_a]:pointer-events-auto">
         {project.description ? (
-          <p className="mb-0 max-h-0 overflow-hidden text-[0.78rem] leading-[1.4] opacity-0 transition-[max-height,opacity,margin] duration-300 group-hover:mb-2.5 group-hover:max-h-[7.2em] group-hover:opacity-[0.88] group-focus-within:mb-2.5 group-focus-within:max-h-[7.2em] group-focus-within:opacity-[0.88] [@media(hover:none)]:hidden sm:text-[0.82rem]">
+          <p className="mb-0 max-h-0 overflow-hidden text-[1.125rem] leading-[1.5] opacity-0 transition-[max-height,opacity,margin] duration-300 group-hover:mb-3 group-hover:max-h-[9em] group-hover:opacity-[0.9] group-focus-within:mb-3 group-focus-within:max-h-[9em] group-focus-within:opacity-[0.9] [@media(hover:none)]:hidden max-[639px]:line-clamp-3 max-[639px]:text-[1.1rem] max-[639px]:leading-[1.55] sm:text-[1.12rem]">
             {project.description}
           </p>
         ) : null}
 
         {project.tags.length > 0 ? (
-          <ul className="mb-2.5 flex list-none flex-wrap gap-1.5 p-0 sm:mb-2.5 sm:gap-1.5">
+          <ul className="mb-3 flex list-none flex-wrap gap-2 p-0 sm:mb-2.5 sm:gap-1.5">
             {project.tags.slice(0, 4).map((tag) => (
               <li
-                className="rounded-full bg-white px-2.5 py-1 font-[family-name:var(--display)] text-[0.68rem] font-medium text-[#1b1622] sm:px-2.5 sm:py-1 sm:text-[0.72rem]"
+                className="rounded-full bg-white px-4 py-2 font-[family-name:var(--display)] text-[0.9rem] font-medium text-[#1b1622] sm:px-3.5 sm:py-1.5 sm:text-[0.8rem]"
                 key={tag}>
                 {tag}
               </li>
@@ -212,7 +208,7 @@ export default function ProjectCard({
         <div className="flex items-center justify-between gap-2">
           {detailsUrl ? (
             <Link
-              className="relative z-[4] inline-flex items-center gap-1 font-[family-name:var(--display)] text-[0.76rem] font-semibold text-current no-underline after:absolute after:inset-0 after:z-[1] after:rounded-[40px] after:content-[''] sm:text-[0.8rem]"
+              className="relative z-[4] inline-flex items-center gap-1 font-[family-name:var(--display)] text-[0.95rem] font-semibold text-current no-underline after:absolute after:inset-0 after:z-[1] after:rounded-[40px] after:content-[''] sm:text-[0.8rem]"
               href={detailsUrl}>
               Details
             </Link>
@@ -220,7 +216,7 @@ export default function ProjectCard({
 
           {project.demo ? (
             <a
-              className="relative z-[4] inline-flex items-center gap-1 font-[family-name:var(--display)] text-[0.76rem] font-semibold text-current no-underline after:absolute after:inset-0 after:z-[1] after:rounded-[40px] after:content-[''] sm:text-[0.8rem]"
+              className="relative z-[4] inline-flex items-center gap-1 font-[family-name:var(--display)] text-[0.9rem] font-semibold text-current no-underline after:absolute after:inset-0 after:z-[1] after:rounded-[40px] after:content-[''] sm:text-[0.8rem]"
               href={safeUrl(project.demo)}
               target="_blank"
               rel="noopener noreferrer">
@@ -230,7 +226,7 @@ export default function ProjectCard({
 
           {project.code ? (
             <a
-              className="relative z-[4] rounded-full border border-current/40 px-2.5 py-1 font-[family-name:var(--display)] text-[0.68rem] font-medium text-current no-underline transition hover:bg-white/45 sm:text-[0.72rem]"
+              className="relative z-[4] rounded-full border border-current/40 px-3.5 py-2 font-[family-name:var(--display)] text-[0.9rem] font-medium text-current no-underline transition hover:bg-white/45 sm:text-[0.8rem]"
               href={safeUrl(project.code)}
               target="_blank"
               rel="noopener noreferrer">
@@ -240,7 +236,7 @@ export default function ProjectCard({
 
           {detailsUrl ? (
             <Link
-              className="ml-auto grid size-9 flex-none place-items-center rounded-full bg-white text-[#1b1622] transition-transform duration-300 group-hover:scale-[1.06] [&>svg]:size-3.5 [&>svg]:-rotate-45 [&>svg]:transition-transform [&>svg]:duration-300 group-hover:[&>svg]:rotate-0"
+              className="ml-auto grid size-10 flex-none place-items-center rounded-full bg-white text-[#1b1622] transition-transform duration-300 group-hover:scale-[1.06] [&>svg]:size-4 [&>svg]:-rotate-45 [&>svg]:transition-transform [&>svg]:duration-300 group-hover:[&>svg]:rotate-0"
               href={detailsUrl}
               aria-label={`View ${project.title} details`}>
               <ArrowIcon />

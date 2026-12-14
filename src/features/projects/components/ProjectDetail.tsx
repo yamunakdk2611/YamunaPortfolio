@@ -45,7 +45,7 @@ export default function ProjectDetailsPage({ project }: { project: Project }) {
 
           <div className="mt-8">
             <ProjectGallery
-              images={[images[0], images[1], images[2]]}
+              images={images.slice(1)}
               title={project.title}
             />
           </div>
