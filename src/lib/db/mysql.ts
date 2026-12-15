@@ -28,16 +28,31 @@ async function initDb(): Promise<Db> {
     throw new Error('DB_NAME must be yamuna_portfolio.');
   }
 
+  // const pool = mysql.createPool({
+  //   host: process.env.DB_HOST,
+  //   port: Number(process.env.DB_PORT || 3306),
+  //   user: process.env.DB_USER,
+  //   password: process.env.DB_PASSWORD || '',
+  //   database: process.env.DB_NAME,
+  //   charset: 'utf8mb4',
+  //   connectionLimit: 10,
+  //   waitForConnections: true,
+  // });
+
   const pool = mysql.createPool({
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME,
+    ssl: {
+      minVersion: 'TLSv1.2',
+    },
     charset: 'utf8mb4',
     connectionLimit: 10,
     waitForConnections: true,
   });
+
   try {
     await pool.query('SELECT 1');
     await ensureSchema(pool);
@@ -129,28 +144,44 @@ async function ensureSchema(pool: Pool) {
   for (const sql of schema) await pool.query(sql);
 
   const [messageColumns] = await pool.query<Row[]>('SHOW COLUMNS FROM contact_messages');
-  const messageColumnNames = new Set(messageColumns.map((column) => column.Field as string));
+  const messageColumnNames = new Set(
+    messageColumns.map((column) => column.Field as string),
+  );
   if (!messageColumnNames.has('notification_status')) {
-    await pool.query("ALTER TABLE contact_messages ADD COLUMN notification_status VARCHAR(24) NOT NULL DEFAULT 'pending'");
+    await pool.query(
+      "ALTER TABLE contact_messages ADD COLUMN notification_status VARCHAR(24) NOT NULL DEFAULT 'pending'",
+    );
   }
   if (!messageColumnNames.has('notification_error')) {
-    await pool.query('ALTER TABLE contact_messages ADD COLUMN notification_error VARCHAR(500) NULL');
+    await pool.query(
+      'ALTER TABLE contact_messages ADD COLUMN notification_error VARCHAR(500) NULL',
+    );
   }
   if (!messageColumnNames.has('submission_id')) {
-    await pool.query('ALTER TABLE contact_messages ADD COLUMN submission_id CHAR(36) NULL');
+    await pool.query(
+      'ALTER TABLE contact_messages ADD COLUMN submission_id CHAR(36) NULL',
+    );
   }
   const [messageIndexes] = await pool.query<Row[]>('SHOW INDEX FROM contact_messages');
-  if (!messageIndexes.some((index) => index.Key_name === 'uq_contact_messages_submission')) {
-    await pool.query('ALTER TABLE contact_messages ADD UNIQUE KEY uq_contact_messages_submission (submission_id)');
+  if (
+    !messageIndexes.some((index) => index.Key_name === 'uq_contact_messages_submission')
+  ) {
+    await pool.query(
+      'ALTER TABLE contact_messages ADD UNIQUE KEY uq_contact_messages_submission (submission_id)',
+    );
   }
 
   const [profileColumns] = await pool.query<Row[]>('SHOW COLUMNS FROM profile');
   const profileFields = new Set(profileColumns.map((column) => column.Field as string));
   if (!profileFields.has('name_color')) {
-    await pool.query("ALTER TABLE profile ADD COLUMN name_color CHAR(7) NOT NULL DEFAULT '#ffffff'");
+    await pool.query(
+      "ALTER TABLE profile ADD COLUMN name_color CHAR(7) NOT NULL DEFAULT '#ffffff'",
+    );
   }
   if (!profileFields.has('role_color')) {
-    await pool.query("ALTER TABLE profile ADD COLUMN role_color CHAR(7) NOT NULL DEFAULT '#d9b3c9'");
+    await pool.query(
+      "ALTER TABLE profile ADD COLUMN role_color CHAR(7) NOT NULL DEFAULT '#d9b3c9'",
+    );
   }
   await migrateContentTables(pool);
   await migrateProjects(pool);
@@ -158,7 +189,15 @@ async function ensureSchema(pool: Pool) {
 }
 
 async function migrateContentTables(pool: Pool) {
-  for (const tableName of ['about', 'stack', 'experience', 'education', 'certifications', 'contact_messages', 'profile']) {
+  for (const tableName of [
+    'about',
+    'stack',
+    'experience',
+    'education',
+    'certifications',
+    'contact_messages',
+    'profile',
+  ]) {
     const [columns] = await pool.query<Row[]>(`SHOW COLUMNS FROM ${tableName}`);
     const idColumn = columns.find((column) => column.Field === 'id');
     if (idColumn && /^(int|bigint|tinyint)\b/i.test(String(idColumn.Type))) {
@@ -204,7 +243,9 @@ async function migrateContentTables(pool: Pool) {
     const names = new Set(existing.map((column) => column.Field as string));
     for (const [columnName, definition] of Object.entries(columns)) {
       if (!names.has(columnName)) {
-        await pool.query(`ALTER TABLE ${tableName} ADD COLUMN ${columnName} ${definition}`);
+        await pool.query(
+          `ALTER TABLE ${tableName} ADD COLUMN ${columnName} ${definition}`,
+        );
       }
     }
   }
@@ -212,9 +253,26 @@ async function migrateContentTables(pool: Pool) {
   for (const tableName of ['experience', 'education']) {
     const [columns] = await pool.query<Row[]>(`SHOW COLUMNS FROM ${tableName}`);
     const names = new Set(columns.map((column) => column.Field as string));
-    const legacyDefaults: Record<string, string> = tableName === 'experience'
-      ? { company: "VARCHAR(200) NOT NULL DEFAULT ''", position: "VARCHAR(200) NOT NULL DEFAULT ''", description: 'TEXT NULL', start_date: 'DATE NULL', end_date: 'DATE NULL', is_current: 'TINYINT(1) NOT NULL DEFAULT 0', sort_order: 'INT NOT NULL DEFAULT 0' }
-      : { institution: "VARCHAR(200) NOT NULL DEFAULT ''", degree: "VARCHAR(200) NOT NULL DEFAULT ''", description: 'TEXT NULL', start_date: 'DATE NULL', end_date: 'DATE NULL', is_current: 'TINYINT(1) NOT NULL DEFAULT 0', sort_order: 'INT NOT NULL DEFAULT 0' };
+    const legacyDefaults: Record<string, string> =
+      tableName === 'experience'
+        ? {
+            company: "VARCHAR(200) NOT NULL DEFAULT ''",
+            position: "VARCHAR(200) NOT NULL DEFAULT ''",
+            description: 'TEXT NULL',
+            start_date: 'DATE NULL',
+            end_date: 'DATE NULL',
+            is_current: 'TINYINT(1) NOT NULL DEFAULT 0',
+            sort_order: 'INT NOT NULL DEFAULT 0',
+          }
+        : {
+            institution: "VARCHAR(200) NOT NULL DEFAULT ''",
+            degree: "VARCHAR(200) NOT NULL DEFAULT ''",
+            description: 'TEXT NULL',
+            start_date: 'DATE NULL',
+            end_date: 'DATE NULL',
+            is_current: 'TINYINT(1) NOT NULL DEFAULT 0',
+            sort_order: 'INT NOT NULL DEFAULT 0',
+          };
     for (const [columnName, definition] of Object.entries(legacyDefaults)) {
       if (names.has(columnName)) {
         await pool.query(`ALTER TABLE ${tableName} MODIFY ${columnName} ${definition}`);
@@ -225,7 +283,10 @@ async function migrateContentTables(pool: Pool) {
   const [aboutColumns] = await pool.query<Row[]>('SHOW COLUMNS FROM about');
   const aboutNames = new Set(aboutColumns.map((column) => column.Field as string));
   if (aboutNames.has('content')) {
-    await pool.query('UPDATE about SET description = COALESCE(NULLIF(description, ?), content) WHERE description IS NULL OR description = ?', ['', '']);
+    await pool.query(
+      'UPDATE about SET description = COALESCE(NULLIF(description, ?), content) WHERE description IS NULL OR description = ?',
+      ['', ''],
+    );
   }
 
   for (const tableName of ['experience', 'education']) {
@@ -258,7 +319,9 @@ async function migrateContentTables(pool: Pool) {
   const [certColumns] = await pool.query<Row[]>('SHOW COLUMNS FROM certifications');
   const certNames = new Set(certColumns.map((column) => column.Field as string));
   if (certNames.has('year')) {
-    await pool.query("UPDATE certifications SET earned_date = COALESCE(NULLIF(earned_date, ''), year), year = COALESCE(NULLIF(year, ''), earned_date)");
+    await pool.query(
+      "UPDATE certifications SET earned_date = COALESCE(NULLIF(earned_date, ''), year), year = COALESCE(NULLIF(year, ''), earned_date)",
+    );
   }
   if (certNames.has('is_published')) {
     await pool.query('UPDATE certifications SET published = is_published');
@@ -284,18 +347,44 @@ type SeedData = {
     highlights?: string[];
   };
   stack?: Array<{ name?: string; side?: 'front' | 'back'; items?: string[] }>;
-  experience?: Array<{ when?: string; title?: string; org?: string; note?: string; published?: boolean }>;
-  education?: Array<{ when?: string; title?: string; org?: string; note?: string; published?: boolean }>;
-  achievements?: Array<{ title?: string; issuer?: string; when?: string; description?: string; image?: string; url?: string; published?: boolean }>;
+  experience?: Array<{
+    when?: string;
+    title?: string;
+    org?: string;
+    note?: string;
+    published?: boolean;
+  }>;
+  education?: Array<{
+    when?: string;
+    title?: string;
+    org?: string;
+    note?: string;
+    published?: boolean;
+  }>;
+  achievements?: Array<{
+    title?: string;
+    issuer?: string;
+    when?: string;
+    description?: string;
+    image?: string;
+    url?: string;
+    published?: boolean;
+  }>;
 };
 
 async function seedInitialPortfolioData(pool: Pool) {
   let seed: SeedData;
   try {
-    const raw = await readFile(resolve(process.cwd(), 'data/portfolio.seed.json'), 'utf8');
+    const raw = await readFile(
+      resolve(process.cwd(), 'data/portfolio.seed.json'),
+      'utf8',
+    );
     seed = JSON.parse(raw) as SeedData;
   } catch (error) {
-    console.warn('Portfolio seed file could not be read; skipping initial seeding.', error);
+    console.warn(
+      'Portfolio seed file could not be read; skipping initial seeding.',
+      error,
+    );
     return;
   }
 
@@ -303,7 +392,9 @@ async function seedInitialPortfolioData(pool: Pool) {
   try {
     await connection.beginTransaction();
 
-    const [[profileCount]] = await connection.query<Row[]>('SELECT COUNT(*) AS count FROM profile');
+    const [[profileCount]] = await connection.query<Row[]>(
+      'SELECT COUNT(*) AS count FROM profile',
+    );
     if (Number(profileCount.count) === 0 && seed.heroProfile) {
       const p = seed.heroProfile;
       await connection.query(
@@ -325,7 +416,9 @@ async function seedInitialPortfolioData(pool: Pool) {
       );
     }
 
-    const [[aboutCount]] = await connection.query<Row[]>('SELECT COUNT(*) AS count FROM about');
+    const [[aboutCount]] = await connection.query<Row[]>(
+      'SELECT COUNT(*) AS count FROM about',
+    );
     if (Number(aboutCount.count) === 0 && seed.about) {
       const [aboutColumns] = await connection.query<Row[]>('SHOW COLUMNS FROM about');
       const hasContent = aboutColumns.some((column) => column.Field === 'content');
@@ -365,7 +458,12 @@ async function seedInitialPortfolioData(pool: Pool) {
         insert: async (item) => {
           await connection.query(
             'INSERT INTO stack (id, name, side, items) VALUES (?, ?, ?, ?)',
-            [randomUUID(), item.name || '', item.side === 'front' ? 'front' : 'back', JSON.stringify(item.items || [])],
+            [
+              randomUUID(),
+              item.name || '',
+              item.side === 'front' ? 'front' : 'back',
+              JSON.stringify(item.items || []),
+            ],
           );
         },
       },
@@ -376,7 +474,14 @@ async function seedInitialPortfolioData(pool: Pool) {
         insert: async (item) => {
           await connection.query(
             'INSERT INTO experience (id, when_text, title, org_name, note, published) VALUES (?, ?, ?, ?, ?, ?)',
-            [randomUUID(), item.when || '', item.title || '', item.org || '', item.note || '', item.published === false ? 0 : 1],
+            [
+              randomUUID(),
+              item.when || '',
+              item.title || '',
+              item.org || '',
+              item.note || '',
+              item.published === false ? 0 : 1,
+            ],
           );
         },
       },
@@ -387,7 +492,14 @@ async function seedInitialPortfolioData(pool: Pool) {
         insert: async (item) => {
           await connection.query(
             'INSERT INTO education (id, when_text, title, org_name, note, published) VALUES (?, ?, ?, ?, ?, ?)',
-            [randomUUID(), item.when || '', item.title || '', item.org || '', item.note || '', item.published === false ? 0 : 1],
+            [
+              randomUUID(),
+              item.when || '',
+              item.title || '',
+              item.org || '',
+              item.note || '',
+              item.published === false ? 0 : 1,
+            ],
           );
         },
       },
@@ -400,14 +512,27 @@ async function seedInitialPortfolioData(pool: Pool) {
             `INSERT INTO certifications
              (id, title, issuer, earned_date, year, description, certificate_image, certificate_url, is_published, published)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            [randomUUID(), item.title || '', item.issuer || '', item.when || '', item.when || '', item.description || '', item.image || '', item.url || '', item.published === false ? 0 : 1, item.published === false ? 0 : 1],
+            [
+              randomUUID(),
+              item.title || '',
+              item.issuer || '',
+              item.when || '',
+              item.when || '',
+              item.description || '',
+              item.image || '',
+              item.url || '',
+              item.published === false ? 0 : 1,
+              item.published === false ? 0 : 1,
+            ],
           );
         },
       },
     ];
 
     for (const collection of seedCollections) {
-      const [[row]] = await connection.query<Row[]>(`SELECT COUNT(*) AS count FROM ${collection.countTable}`);
+      const [[row]] = await connection.query<Row[]>(
+        `SELECT COUNT(*) AS count FROM ${collection.countTable}`,
+      );
       if (Number(row.count) === 0 && collection.items?.length) {
         for (const item of collection.items) {
           await collection.insert(item as Record<string, unknown>);
@@ -444,7 +569,8 @@ async function migrateProjects(pool: Pool) {
     updated_at: 'TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP',
   };
   for (const [field, definition] of Object.entries(additions)) {
-    if (!original.has(field)) await pool.query(`ALTER TABLE projects ADD COLUMN ${field} ${definition}`);
+    if (!original.has(field))
+      await pool.query(`ALTER TABLE projects ADD COLUMN ${field} ${definition}`);
   }
 
   [columns] = await pool.query<Row[]>('SHOW COLUMNS FROM projects');
@@ -469,7 +595,10 @@ async function migrateProjects(pool: Pool) {
       try {
         tech = JSON.parse(rawTech);
       } catch {
-        tech = rawTech.split(',').map((item: string) => item.trim()).filter(Boolean);
+        tech = rawTech
+          .split(',')
+          .map((item: string) => item.trim())
+          .filter(Boolean);
       }
     }
     await pool.query(
@@ -496,6 +625,8 @@ async function migrateProjects(pool: Pool) {
     await pool.query('ALTER TABLE projects ADD UNIQUE KEY uq_projects_slug (slug)');
   }
   if (!indexes.some((index) => index.Key_name === 'idx_projects_published_created')) {
-    await pool.query('ALTER TABLE projects ADD KEY idx_projects_published_created (is_published, created_at)');
+    await pool.query(
+      'ALTER TABLE projects ADD KEY idx_projects_published_created (is_published, created_at)',
+    );
   }
 }
