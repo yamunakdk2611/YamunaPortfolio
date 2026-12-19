@@ -34,14 +34,10 @@ export default function ContactForm() {
     submitLock.current = true;
     setNote('');
     try {
-      const result = await submitContact(parsed.data);
-      setNote(result.notificationSent
-        ? result.message
-        : `${result.message} Please use the email link if your message is time-sensitive.`);
-      if (result.notificationStatus !== 'failed') {
-        setForm(EMPTY);
-        submissionId.current = null;
-      }
+      await submitContact(parsed.data);
+      setNote('Thank you for your message!');
+      setForm(EMPTY);
+      submissionId.current = null;
     } catch (error) {
       setNote(error instanceof Error ? error.message : 'We could not send your message. Please try again.');
     } finally {

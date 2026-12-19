@@ -47,6 +47,7 @@ async function initDb(): Promise<Db> {
     database: process.env.DB_NAME,
     ssl: {
       minVersion: 'TLSv1.2',
+      rejectUnauthorized: false,
     },
     charset: 'utf8mb4',
     connectionLimit: 10,

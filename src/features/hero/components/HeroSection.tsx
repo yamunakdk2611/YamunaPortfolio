@@ -258,7 +258,7 @@ export default function HeroSection({ cvUrl, profile }: HeroSectionProps) {
 
             {cvUrl ? (
               <a
-                href={cvUrl}
+                href={cvUrl.startsWith('/uploads/') ? `${cvUrl}?download=1` : cvUrl}
                 download={`${profile.name.trim().replace(/\s+/g, '-') || 'Portfolio'}-CV.pdf`}
                 className={`
                   ${buttonBase}

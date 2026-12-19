@@ -10,17 +10,18 @@ const TYPES: Record<string, string> = {
   '.pdf': 'application/pdf',
 };
 
-export async function GET(_request: Request, { params }: { params: Promise<{ path: string[] }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ path: string[] }> }) {
   const segments = (await params).path;
   const filename = segments.length === 1 ? segments[0] : '';
   const type = TYPES[extname(filename).toLowerCase()];
   if (!/^[a-zA-Z0-9._-]+$/.test(filename) || !type) return new Response('Not found', { status: 404 });
+  const download = type === 'application/pdf' && new URL(request.url).searchParams.get('download') === '1';
   try {
     const file = await readFile(resolve(uploadsPath(), filename));
     return new Response(new Uint8Array(file), {
       headers: {
         'Content-Type': type,
-        'Content-Disposition': 'inline',
+        'Content-Disposition': download ? 'attachment' : 'inline',
         'Cache-Control': 'public, max-age=31536000, immutable',
         'X-Content-Type-Options': 'nosniff',
       },

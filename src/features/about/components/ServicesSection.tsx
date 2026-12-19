@@ -9,9 +9,10 @@ const SERVICES = [
     tags: ['React', 'Next.js', 'Tailwind CSS'],
     description:
       'I transform designs and requirements into responsive, production-ready interfaces, using modern technologies and reusable components to create consistent, clean, and maintainable experiences across devices.',
-    image: '/03-ui-ux-design.svg',
+    lightImage: '/03-ui-ux-design.png',
+    darkImage: '/03-ui-ux-design.svg',
     imageAlt:
-      'A database illustration showing structured application data connected to a web application.',
+      'A mobile interface wireframe surrounded by UI components and design elements.',
   },
 
   // {
@@ -28,18 +29,20 @@ const SERVICES = [
     tags: ['APIs', 'Integration', 'Cloud'],
     description:
       'I connect APIs, databases, third-party services, and existing systems, then configure and deploy applications for reliable, production-ready performance.',
-    image: '/04-backend-api-database.svg',
+    lightImage: '/04-backend-api-database.png',
+    darkImage: '/04-backend-api-database.svg',
     imageAlt:
-      'A secure authentication interface representing login, authorization, and protected application access.',
+      'A database connected to API code, cloud storage, and application interfaces.',
   },
   {
     title: 'Digital Product Develop',
     tags: ['Product Development', 'UI/UX', 'Scalability'],
     description:
       'I turn ideas and requirements into functional digital products that solve real problems, focusing on usability, performance, scalability, and maintainability.',
-    image: '/02-digital-product-development.svg',
+    lightImage: '/02-digital-product-development.png',
+    darkImage: '/02-digital-product-development.svg',
     imageAlt:
-      'A backend development illustration showing an API connected to application services and data.',
+      'A digital product shown on a smartphone with analytics charts and interface controls.',
   },
 
   {
@@ -47,9 +50,10 @@ const SERVICES = [
     tags: ['MERN', 'APIs', 'Databases'],
     description:
       'I build responsive, production-ready interfaces, connect APIs with backend services, and ensure features work smoothly with clean, maintainable code.',
-    image: '/01-full-stack-development.svg',
+    lightImage: '/01-full-stack-development.png',
+    darkImage: '/01-full-stack-development.svg',
     imageAlt:
-      'A modern responsive website interface displayed across desktop and mobile screens.',
+      'A laptop displaying a web application connected to a database, API, and security tools.',
   },
 ];
 

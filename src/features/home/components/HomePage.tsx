@@ -15,6 +15,12 @@ import { MARQUEE } from '@/features/site/config';
 export default async function HomePage() {
   const content = await getPortfolioContent();
 
+  console.log(
+    '[HomePage] Achievements:',
+    content.achievements.length,
+    content.achievements.map((item) => item.title),
+  );
+
   return (
     <>
       {/* Hero */}

@@ -10,7 +10,7 @@ export const POST = handle(async (request) => {
   if (parsed.data.website) {
     return json({
       ok: true,
-      message: 'Thanks for reaching out.',
+      message: 'Thank you for your message!',
       notificationSent: false,
       notificationStatus: 'not_configured',
     }, 201);
@@ -27,7 +27,7 @@ export const POST = handle(async (request) => {
   if (saved.duplicate && saved.notification_status === 'sent') {
     return json({
       ok: true,
-      message: 'This message has already been received.',
+      message: 'Thank you for your message!',
       notificationSent: true,
       notificationStatus: 'sent',
       duplicate: true,
@@ -45,12 +45,14 @@ export const POST = handle(async (request) => {
     notificationError = error instanceof Error ? error.message : 'SMTP delivery failed.';
     console.error('Contact email delivery failed.', error);
   }
-  await setMessageNotificationStatus(saved.id, notificationStatus, notificationError);
+  try {
+    await setMessageNotificationStatus(saved.id, notificationStatus, notificationError);
+  } catch (error) {
+    console.error('Contact message was saved, but its notification status could not be updated.', error);
+  }
   return json({
     ok: true,
-    message: notificationSent
-      ? 'Thanks for reaching out. Your message has been sent.'
-      : 'Your message was saved, but email notification could not be delivered right now.',
+    message: 'Thank you for your message!',
     notificationSent,
     notificationStatus,
     duplicate: saved.duplicate === true,
